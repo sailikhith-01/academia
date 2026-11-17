@@ -174,6 +174,9 @@ function ScrollProgressiveText({
 
       let p = (startTrigger - rect.top) / (startTrigger - finishTrigger);
       p = Math.max(0, Math.min(1, p));
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        p = 1;
+      }
 
       const effective = minProgress + p * (1 - minProgress);
       setProgress(effective);
@@ -700,7 +703,7 @@ function Contact() {
           <div>
             <p className="mb-4 font-mono text-[10px] tracking-[0.22em] text-red-400">HAVE A GOOD PROBLEM?</p>
             <h2 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
-              <ScrollProgressiveText text="Let's build something useful." minProgress={0.3} />
+              <ScrollProgressiveText text="Let's build something useful." minProgress={0.35} />
             </h2>
             <a
               className="mt-7 inline-flex items-center gap-2 text-base text-white/70 transition hover:text-red-300"
