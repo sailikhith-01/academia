@@ -16,14 +16,14 @@ const CURRENT_YEAR = new Date().getFullYear();
 const PROJECTS = [
   {
     number: "01",
-    title: "Student Grade Improvement System",
+    title: "Academia",
     category: "AI-powered academic platform",
     description:
       "A student advisory app that evaluates performance and creates personalized remediation plans with AI-generated study guidance.",
     stack: ["Python", "Streamlit", "SQLite", "LLMs"],
     accent: "#a3e635",
     visual: "grades",
-    href: `${PROFILE.github}/student_grade_improvement_ai_system`,
+    href: "https://github.com/sailikhith-01/academia.git",
   },
   {
     number: "02",
