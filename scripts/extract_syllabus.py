@@ -1,7 +1,7 @@
 import json
 import os
 from pathlib import Path
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 import requests
 
 RAW_PDF_DIR = Path("data/raw_pdfs")
