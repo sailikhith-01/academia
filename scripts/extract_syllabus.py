@@ -3,9 +3,12 @@ import os
 from pathlib import Path
 import pymupdf as fitz  # PyMuPDF
 import requests
+from dotenv import load_dotenv
 
-RAW_PDF_DIR = Path("data/raw_pdfs")
-OUTPUT_JSON_PATH = Path("data/processed_courses/courses_syllabus.json")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RAW_PDF_DIR = PROJECT_ROOT/"data"/"raw_pdfs"
+OUTPUT_JSON_PATH = PROJECT_ROOT/"data"/"processed_courses"/"courses_syllabus.json"
+load_dotenv(PROJECT_ROOT/".env")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 
@@ -75,7 +78,7 @@ Syllabus text:
             "Content-Type": "application/json",
         },
         json={
-            "model": "tencent/hy3-preview:free",
+            "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.1,
         },
