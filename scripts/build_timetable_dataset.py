@@ -12,7 +12,7 @@ DATASET_DIR = PROJECT_ROOT / "data" / "llm_dataset"
 
 load_dotenv(PROJECT_ROOT / ".env")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-MODEL_NAME = os.getenv("OPENROUTER_MODEL", "tencent/hy3-preview:free")
+MODEL_NAME = os.getenv("OPENROUTER_MODEL")
 
 SYSTEM_PROMPT = (
     "You are an expert university academic counselor. "
